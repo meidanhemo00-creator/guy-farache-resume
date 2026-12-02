@@ -48,6 +48,22 @@
     sections.forEach((s) => s.classList.add('is-in'));
   }
 
+  /* Photos: a short clip reveal the first time each one comes into view. */
+  const photos = document.querySelectorAll('.photo');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const photoObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          photoObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
+    photos.forEach((p) => photoObserver.observe(p));
+  } else {
+    photos.forEach((p) => p.classList.add('is-in'));
+  }
+
   /* Current-section indicator in the nav. */
   const links = new Map();
   document.querySelectorAll('.site-nav nav a[href^="#"]').forEach((a) => {
