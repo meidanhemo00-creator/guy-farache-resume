@@ -9,6 +9,7 @@
   --rule-soft: #d6d3cc;
 
   --font: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
 
   --gutter: clamp(16px, 4vw, 48px);
   --max: 1320px;
@@ -37,10 +38,9 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font);
-  font-size: 1rem;
-  line-height: 1.7;
-  font-feature-settings: "calt" 0, "liga" 0;
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -765,3 +765,32 @@ a { color: inherit; }
   .brand { display: none; }
   .nav-inner { justify-content: flex-end; }
 }
+
+/* ---------- Type pairing: Instrument Sans for reading, mono for meta ---------- */
+
+.brand, .site-nav, .skip-link, .typeline, .section-label, .sub-label,
+.role-dates, .tl-years, .tl-org, .talk-when, .article-outlet, .article-arrow,
+.edu-years, .photo figcaption, .site-footer, .contact-email, .link-arrow,
+.role-title {
+  font-family: var(--font);
+  font-feature-settings: "calt" 0, "liga" 0;
+}
+
+.hero-name { letter-spacing: -0.04em; font-weight: 600; }
+.lead { letter-spacing: -0.02em; font-weight: 500; line-height: 1.2; }
+.role-org { font-weight: 600; letter-spacing: -0.025em; }
+.tl-role, .talk-where, .article-title, .edu dt { font-weight: 600; letter-spacing: -0.01em; }
+.role-desc, .tl-body p:last-child, .talk-what, .edu-degree, .hero-intro, .prose { font-size: 1.0625rem; }
+.closing-text { letter-spacing: -0.01em; line-height: 1.45; }
+.closing-text strong { font-weight: 700; }
+
+.contact-or {
+  font-size: 0.3em;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted);
+  vertical-align: middle;
+  margin-right: 0.4em;
+}
+
+.role-title { font-size: 0.875rem; font-weight: 500; letter-spacing: 0; }
