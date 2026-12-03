@@ -822,3 +822,11 @@ a { color: inherit; }
 .closing-logo { display: block; height: clamp(3.5rem, 6vw, 5rem); width: auto; margin-bottom: clamp(1.25rem, 2.5vw, 2rem); }
 .role-logo--duv { height: clamp(2rem, 3vw, 2.5rem); margin-bottom: 0.5rem; }
 .role-org-name { display: block; }
+
+.role-link {
+  margin-top: 0.75rem;
+  font-family: var(--font);
+  font-feature-settings: "calt" 0, "liga" 0;
+  font-size: 0.875rem;
+}
+.role-link .link-arrow { font-weight: 500; }
